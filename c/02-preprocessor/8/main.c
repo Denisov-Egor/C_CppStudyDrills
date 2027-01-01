@@ -1,7 +1,11 @@
 #include "config.h"
+#include "config.h"
+
+#include "system.h"
 
 int main(void) {
-  displayConfig();
+    displayConfig();
+    displaySystemInfo();
 
-  return 0;
+    return 0;
 }

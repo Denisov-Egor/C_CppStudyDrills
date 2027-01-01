@@ -12,6 +12,11 @@ int main(void) {
   char engine_status[20];
   bool engine_active;
 
+  double flight_time;
+  double fuel_after_10;
+  double fuel_for_24;
+  double fuel_percentage;
+
   printf("Введите название корабля: ");
 
   if (fgets(ship_name, sizeof(ship_name), stdin) == NULL) {
@@ -98,6 +103,18 @@ int main(void) {
     return 1;
   }
 
+  flight_time = fuel / fuel_consumption;
+
+  fuel_after_10 = fuel - fuel_consumption * 10;
+
+  fuel_for_24 = fuel_consumption * 24;
+
+  if (fuel > 0.0) {
+    fuel_percentage = fuel_after_10 / fuel * 100;
+  } else {
+    fuel_percentage = 0.0;
+  }
+
   printf("\n");
   printf("====================================\n");
   printf("       ORION SPACE SYSTEM\n");
@@ -115,6 +132,12 @@ int main(void) {
   printf("Температура двигателя: %.2f °C\n", engine_temperature);
   printf("Прочность двигателя: %d%%\n", engine_stability);
   printf("Состояние двигателя: %s\n", engine_active ? "Включен" : "Выключен");
+
+  printf("\nПРОГНОЗ ПОЛЁТА\n");
+  printf("Продолжительность полёта: %.2f часов\n", flight_time);
+  printf("Остаток топлива через 10 часов: %.2f л\n", fuel_after_10);
+  printf("Топливо на 24 часа: %.2f л\n", fuel_for_24);
+  printf("Процент оставшегося топлива: %.2f%%\n", fuel_percentage);
 
   printf("\n====================================\n");
   printf("       ДИАГНОСТИКА ЗАВЕРШЕНА\n");
